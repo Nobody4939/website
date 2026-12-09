@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Google — Minimal Start</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --surface: #101114;
+      --surface-hover: #17191e;
+      --line: #292b31;
+      --muted: #9296a1;
+      --text: #f4f5f7;
+      --accent: #8ab4f8;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(66, 133, 244, .075), transparent 34%),
+        #000;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: min(100%, 680px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(-3vh);
+    }
+    .brand {
+      margin: 0 0 34px;
+      font-size: clamp(54px, 11vw, 76px);
+      line-height: 1;
+      letter-spacing: -5px;
+      font-weight: 500;
+      user-select: none;
+    }
+    .brand span:nth-child(1), .brand span:nth-child(4) { color: #4285f4; }
+    .brand span:nth-child(2), .brand span:nth-child(6) { color: #ea4335; }
+    .brand span:nth-child(3) { color: #fbbc05; }
+    .brand span:nth-child(5) { color: #34a853; }
+    form {
+      width: 100%;
+      position: relative;
+    }
+    .search-wrap {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(16, 17, 20, .92);
+      box-shadow: 0 8px 34px rgba(0,0,0,.45);
+      transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+    .search-wrap:hover, .search-wrap:focus-within {
+      background: var(--surface-hover);
+      border-color: #454852;
+      box-shadow: 0 10px 38px rgba(0,0,0,.6), 0 0 0 3px rgba(138,180,248,.045);
+    }
+    .search-icon {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+      color: #a6aab4;
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 56px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      letter-spacing: .1px;
+      caret-color: var(--accent);
+    }
+    input::placeholder { color: #858995; opacity: 1; }
+    .clear {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: #a6aab4;
+      font-size: 23px;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+    .clear.visible { display: block; }
+    .hint {
+      margin-top: 22px;
+      color: #626671;
+      font-size: 12px;
+      letter-spacing: .15px;
+      user-select: none;
+    }
+    kbd {
+      font: inherit;
+      color: #858995;
+      border: 1px solid #282a30;
+      border-radius: 5px;
+      padding: 2px 6px;
+      margin: 0 2px;
+    }
+    @media (max-width: 480px) {
+      body { padding: 22px; }
+      .brand { margin-bottom: 29px; }
+      .search-wrap { min-height: 56px; padding: 0 17px; }
+      input { height: 54px; }
+      .hint { margin-top: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand" aria-label="Google">
+      <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+    </div>
+    <form action="https://www.google.com/search" method="GET" role="search">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/>
+          <path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input id="q" name="q" type="search" placeholder="Search Google" autocomplete="off" autofocus aria-label="Search Google">
+        <button class="clear" id="clear" type="button" aria-label="Clear search">×</button>
+      </div>
+    </form>
+    <div class="hint"><kbd>Enter</kbd> to search <span aria-hidden="true">·</span> <kbd>/</kbd> to focus</div>
+  </main>
+  <script>
+    const input = document.getElementById('q');
+    const clear = document.getElementById('clear');
+    input.addEventListener('input', () => clear.classList.toggle('visible', input.value.length > 0));
+    clear.addEventListener('click', () => { input.value = ''; clear.classList.remove('visible'); input.focus(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && document.activeElement !== input && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault(); input.focus();
+      }
+      if (event.key === 'Escape' && document.activeElement === input) {
+        input.value = ''; clear.classList.remove('visible'); input.blur();
+      }
+    });
+    window.addEventListener('load', () => input.focus({ preventScroll: true }));
+  </script>
+</body>
+</html>
